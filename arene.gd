@@ -6,7 +6,7 @@ const RUN_SPEED := 342.0
 const RUN_ACCELERATION := 4800.0
 const RUN_BRAKING := 6000.0
 const STRIDE_DISTANCE := 144.0
-const REST_FRAME := 13
+const RUN_START_FRAME := 13
 const COMBO_FRAME := 18
 const FIRST_HIT_FRAME := 15
 const SECOND_HIT_FRAME := 5
@@ -14,6 +14,7 @@ const SLIDE := &"glissade"
 const FIRST := &"attaque_1"
 const SECOND := &"attaque_2"
 const RUN := &"course"
+const IDLE := &"repos"
 
 var speed := 0.0
 var facing := 1
@@ -31,7 +32,7 @@ var flashes := [0.0, 0.0, 0.0, 0.0]
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_finish_action)
-	sprite.set_frame_and_progress(REST_FRAME, 0.0)
+	sprite.play(IDLE)
 
 
 func _physics_process(delta: float) -> void:
@@ -86,11 +87,13 @@ func _run_speed(direction: int, delta: float) -> void:
 func _run_pose(distance: float) -> void:
 	if distance < 0.1:
 		stride = 0.0
-		sprite.set_frame_and_progress(REST_FRAME, 0.0)
+		if sprite.animation != IDLE:
+			sprite.play(IDLE)
 		return
 
+	sprite.animation = RUN
 	stride = fposmod(stride + distance, STRIDE_DISTANCE)
-	var frame := (REST_FRAME + int(stride * run_frames / STRIDE_DISTANCE)) % run_frames
+	var frame := (RUN_START_FRAME + int(stride * run_frames / STRIDE_DISTANCE)) % run_frames
 	sprite.set_frame_and_progress(frame, 0.0)
 
 
@@ -144,8 +147,9 @@ func _finish_action() -> void:
 		return
 	action = &""
 	stride = 0.0
-	sprite.animation = RUN
-	_run_pose(0.0)
+	if _direction() == 0:
+		speed = 0.0
+		sprite.play(IDLE)
 
 
 func _hit_targets(reach: float) -> void:

@@ -1,7 +1,7 @@
 extends Node2D
 
-const ANIMATIONS: Array[StringName] = [&"course", &"attaque_1", &"attaque_2", &"glissade"]
-const TITLES: Array[String] = ["Course", "Attaque 1", "Attaque 2", "Glissade"]
+const ANIMATIONS: Array[StringName] = [&"course", &"attaque_1", &"attaque_2", &"glissade", &"repos"]
+const TITLES: Array[String] = ["Course", "Attaque 1", "Attaque 2", "Glissade", "Repos"]
 
 @onready var sprite: AnimatedSprite2D = $Personnage
 @onready var status: Label = %Etat
@@ -35,6 +35,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_2, KEY_KP_2: _play(1)
 		KEY_3, KEY_KP_3: _play(2)
 		KEY_4, KEY_KP_4: _play(3)
+		KEY_5, KEY_KP_5: _play(4)
 		KEY_SPACE:
 			if sprite.is_playing():
 				sprite.pause()

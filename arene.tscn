@@ -19,7 +19,7 @@ texture_filter = 1
 position = Vector2(0, -45)
 offset = Vector2(24, 0)
 sprite_frames = ExtResource("2")
-animation = &"course"
+animation = &"repos"
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(384, 192)
