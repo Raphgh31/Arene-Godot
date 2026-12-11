@@ -1,65 +1,57 @@
 extends Node2D
 
-const GROUND := 203
-const RUN_SPEED := 155.0
-const ACTIONS := {
-	&"glissade": [0.0, -1, 0],
-	&"attaque_1": [42.0, 15, 70],
-	&"attaque_2": [55.0, 5, 85],
-}
-const TARGETS := [73, 247, 350]
+const Salle = preload("res://salle.gd")
+
+const RUN_SPEED := 342.0
+const RUN_ACCELERATION := 4800.0
+const RUN_BRAKING := 6000.0
+const STRIDE_DISTANCE := 144.0
+const REST_FRAME := 13
+const COMBO_FRAME := 18
+const FIRST_HIT_FRAME := 15
+const SECOND_HIT_FRAME := 5
+const SLIDE := &"glissade"
+const FIRST := &"attaque_1"
+const SECOND := &"attaque_2"
+const RUN := &"course"
 
 var speed := 0.0
 var facing := 1
-var touch_direction := 0
+var stride := 0.0
 var action: StringName
+var attack_queued := false
 var hit_applied := false
-var hit_count := 0
-var flashes := [0.0, 0.0, 0.0]
+var flashes := [0.0, 0.0, 0.0, 0.0]
+
 @onready var player: Node2D = $Joueur
 @onready var sprite: AnimatedSprite2D = $Joueur/Sprite
-@onready var score: Label = %Score
+@onready var camera: Camera2D = $Camera2D
+@onready var run_frames := sprite.sprite_frames.get_frame_count(RUN)
 
 
 func _ready() -> void:
 	sprite.animation_finished.connect(_finish_action)
-	%Gauche.button_down.connect(_touch.bind(-1))
-	%Droite.button_down.connect(_touch.bind(1))
-	%Gauche.button_up.connect(_release.bind(-1))
-	%Droite.button_up.connect(_release.bind(1))
-	%Glissade.pressed.connect(_start_action.bind(&"glissade"))
-	%Attaque1.pressed.connect(_start_action.bind(&"attaque_1"))
-	%Attaque2.pressed.connect(_start_action.bind(&"attaque_2"))
-	%Atelier.pressed.connect(get_tree().change_scene_to_file.bind("res://atelier.tscn"))
-	_update_score()
+	sprite.set_frame_and_progress(REST_FRAME, 0.0)
 
 
 func _physics_process(delta: float) -> void:
+	var direction := _direction()
+	var previous_x := player.position.x
+	if action.is_empty():
+		_run_speed(direction, delta)
+	else:
+		_action_speed()
+	player.position.x = clampf(previous_x + speed * delta, 48, Salle.WIDTH - 48)
+	if action.is_empty():
+		_run_pose(absf(player.position.x - previous_x))
+
+	var center := get_viewport_rect().size.x * 0.5
+	var camera_goal := clampf(player.position.x + speed * 0.13, center, Salle.WIDTH - center)
+	camera.position.x = lerpf(camera.position.x, camera_goal, 1.0 - exp(-10.0 * delta))
+	sprite.position.x = roundf(player.position.x - camera.position.x) - (player.position.x - camera.position.x)
+
 	for index in flashes.size():
 		flashes[index] = maxf(0.0, flashes[index] - delta)
-	if action.is_empty():
-		var direction := _direction()
-		if direction != 0:
-			_face(direction)
-		speed = move_toward(speed, direction * RUN_SPEED, 1150.0 * delta)
-		if absf(speed) > 10:
-			if not sprite.is_playing():
-				sprite.play(&"course")
-		else:
-			sprite.pause()
-			sprite.set_frame_and_progress(13, 0.0)
-	else:
-		var parameters: Array = ACTIONS[action]
-		if action == &"glissade":
-			var progress := float(sprite.frame) / sprite.sprite_frames.get_frame_count(action)
-			speed = facing * lerpf(265.0, 42.0, progress)
-		else:
-			speed = facing * float(parameters[0])
-			if not hit_applied and sprite.frame >= int(parameters[1]):
-				_hit_targets(int(parameters[2]))
-				hit_applied = true
-	player.position.x = clampf(player.position.x + speed * delta, 30, 396)
-	sprite.position.x = roundf(player.position.x) - player.position.x
 	queue_redraw()
 
 
@@ -67,9 +59,11 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	match event.keycode:
-		KEY_SHIFT: _start_action(&"glissade")
-		KEY_J: _start_action(&"attaque_1")
-		KEY_K: _start_action(&"attaque_2")
+		KEY_SHIFT:
+			if action.is_empty():
+				_start_action(SLIDE)
+		KEY_J:
+			_request_attack()
 		_: return
 	get_viewport().set_input_as_handled()
 
@@ -77,16 +71,27 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _direction() -> int:
 	var left := Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_A)
 	var right := Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D)
-	return clampi(int(right) - int(left) + touch_direction, -1, 1)
+	return int(right) - int(left)
 
 
-func _touch(direction: int) -> void:
-	touch_direction = direction
+func _run_speed(direction: int, delta: float) -> void:
+	if direction != 0 and facing != direction:
+		_face(direction)
+		speed = 0.0
+		stride = 0.0
+	var rate := RUN_BRAKING if direction == 0 else RUN_ACCELERATION
+	speed = move_toward(speed, direction * RUN_SPEED, rate * delta)
 
 
-func _release(direction: int) -> void:
-	if touch_direction == direction:
-		touch_direction = 0
+func _run_pose(distance: float) -> void:
+	if distance < 0.1:
+		stride = 0.0
+		sprite.set_frame_and_progress(REST_FRAME, 0.0)
+		return
+
+	stride = fposmod(stride + distance, STRIDE_DISTANCE)
+	var frame := (REST_FRAME + int(stride * run_frames / STRIDE_DISTANCE)) % run_frames
+	sprite.set_frame_and_progress(frame, 0.0)
 
 
 func _face(direction: int) -> void:
@@ -95,50 +100,75 @@ func _face(direction: int) -> void:
 	sprite.offset.x = 24 * direction
 
 
+func _request_attack() -> void:
+	match action:
+		&"":
+			_start_action(FIRST)
+		FIRST, SLIDE:
+			attack_queued = true
+
+
 func _start_action(next: StringName) -> void:
-	if not action.is_empty():
-		return
-	var direction := _direction()
-	if direction != 0:
-		_face(direction)
+	if next != SECOND:
+		var direction := _direction()
+		if direction != 0:
+			_face(direction)
 	action = next
+	attack_queued = false
 	hit_applied = false
-	sprite.stop()
-	sprite.play(action)
+	var animation_speed := 1.5 if next == FIRST else 1.25
+	sprite.play(action, animation_speed)
+
+
+func _action_speed() -> void:
+	var frame := sprite.frame
+	if action == SLIDE:
+		var phase := (frame + sprite.frame_progress) / sprite.sprite_frames.get_frame_count(SLIDE)
+		speed = facing * lerpf(510.0, 125.0, phase)
+		return
+
+	var impact_frame := FIRST_HIT_FRAME if action == FIRST else SECOND_HIT_FRAME
+	speed = facing * (185.0 if frame == impact_frame else 94.0)
+	if frame >= impact_frame and not hit_applied:
+		_hit_targets(76.0 if action == FIRST else 88.0)
+		hit_applied = true
+
+	# Both strips share this source pose, so the combo can branch without a jump.
+	if action == FIRST and attack_queued and frame >= COMBO_FRAME:
+		_start_action(SECOND)
 
 
 func _finish_action() -> void:
+	if attack_queued:
+		_start_action(SECOND if action == FIRST else FIRST)
+		return
 	action = &""
-	sprite.play(&"course")
+	stride = 0.0
+	sprite.animation = RUN
+	_run_pose(0.0)
 
 
-func _hit_targets(reach: int) -> void:
-	for index in TARGETS.size():
-		var distance: float = (TARGETS[index] - player.position.x) * facing
-		if distance >= -5 and distance <= reach:
-			flashes[index] = 0.22
-			hit_count += 1
-	_update_score()
-
-
-func _update_score() -> void:
-	score.text = "%02d  ·  Touches" % hit_count
+func _hit_targets(reach: float) -> void:
+	for index in Salle.TARGETS.size():
+		var distance := (float(Salle.TARGETS[index]) - player.position.x) * facing
+		if distance >= -8.0 and distance <= reach:
+			flashes[index] = 0.24
 
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 426, 290), Color("#1c2232"))
-	draw_rect(Rect2(0, 108, 426, GROUND - 108), Color("#232b3e"))
-	draw_rect(Rect2(0, GROUND, 426, 87), Color("#171d29"))
-	draw_rect(Rect2(0, GROUND, 426, 1), Color("#65718b"))
-	for x in range(12, 426, 25):
-		draw_rect(Rect2(x, 109, 1, GROUND - 110), Color("#2e394e"))
-		draw_rect(Rect2(x + 4, GROUND + 8, 12, 1), Color("#303b50"))
-	for index in TARGETS.size():
-		var x: int = TARGETS[index]
-		var lit: bool = flashes[index] > 0.0
-		draw_rect(Rect2(x - 7, GROUND - 2, 14, 2), Color("#7d88a1"))
-		draw_rect(Rect2(x - 1, GROUND - 26, 2, 24), Color("#7d88a1"))
-		draw_rect(Rect2(x - 8, GROUND - 39, 16, 16), Color("#f9d174") if lit else Color("#8995b0"))
-		draw_rect(Rect2(x - 5, GROUND - 36, 10, 10), Color("#262f47"))
-		draw_rect(Rect2(x - 2, GROUND - 33, 4, 4), Color("#ffe39c") if lit else Color("#bfcae0"))
-
+	for index in Salle.TARGETS.size():
+		var x: int = Salle.TARGETS[index]
+		var y := Salle.GROUND
+		var strength: float = flashes[index]
+		var recoil := roundi(strength * 18.0)
+		var center := Vector2(x, y - 34 - recoil)
+		var rim := Color("#e7ba77") if strength > 0 else Color("#879ca8")
+		draw_rect(Rect2(x - 9, y - 2, 18, 2), Color("#697f8d"))
+		draw_rect(Rect2(x - 1, y - 27, 2, 25), Color("#5d7484"))
+		draw_rect(Rect2(center - Vector2(11, 10), Vector2(22, 20)), rim)
+		draw_rect(Rect2(center - Vector2(8, 7), Vector2(16, 14)), Color("#263243"))
+		draw_rect(Rect2(center - Vector2(4, 4), Vector2(8, 8)), rim)
+		if strength > 0:
+			for ray in [Vector2(-1, -0.5), Vector2(1, -0.6), Vector2(0, -1), Vector2(1, 0.45)]:
+				var tip: Vector2 = center + ray * (30.0 - strength * 55.0)
+				draw_line(tip, tip + ray * 6.0, Color("#ffe4a8"), 2.0)

@@ -6,10 +6,10 @@ run/main_scene="res://arene.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [display]
-window/size/viewport_width=426
-window/size/viewport_height=290
-window/size/window_width_override=852
-window/size/window_height_override=580
+window/size/viewport_width=768
+window/size/viewport_height=384
+window/size/window_width_override=1152
+window/size/window_height_override=576
 window/stretch/mode="viewport"
 
 [rendering]
@@ -19,4 +19,3 @@ textures/default_filters/use_nearest_mipmap_filter=false
 
 [debug]
 file_logging/enable_file_logging=false
-
