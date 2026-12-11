@@ -1,0 +1,56 @@
+name: Godot Web · GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: godot-pages
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: 4.5.1
+  GODOT_RELEASE: 4.5.1-stable
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and its matching templates
+        run: |
+          set -euo pipefail
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_RELEASE}"
+          curl -fL --retry 3 "${base}/Godot_v${GODOT_RELEASE}_linux.x86_64.zip" -o /tmp/godot.zip
+          curl -fL --retry 3 "${base}/Godot_v${GODOT_RELEASE}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          unzip -q /tmp/templates.tpz 'templates/web_nothreads_release.zip' -d /tmp/godot
+          export_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          mkdir -p "$export_dir"
+          cp /tmp/godot/templates/web_nothreads_release.zip "$export_dir/"
+      - name: Export Web
+        run: |
+          set -euo pipefail
+          godot="/tmp/godot/Godot_v${GODOT_RELEASE}_linux.x86_64"
+          mkdir -p public
+          "$godot" --headless --editor --import
+          "$godot" --headless --export-release Web public/index.html
+          test -s public/index.html
+          test -s public/index.wasm
+          test -s public/index.pck
+          touch public/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: deploy
