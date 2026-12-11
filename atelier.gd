@@ -56,6 +56,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _play(index: int) -> void:
 	sprite.stop()
 	sprite.play(ANIMATIONS[index])
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
+	sprite.offset.x = (texture.get_width() - 176.0) * 0.5
 	_refresh_status()
 
 

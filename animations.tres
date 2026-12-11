@@ -83,177 +83,177 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_0"]
 atlas = ExtResource("2")
-region = Rect2(0, 0, 176, 128)
+region = Rect2(0, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_1"]
 atlas = ExtResource("2")
-region = Rect2(176, 0, 176, 128)
+region = Rect2(192, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_2"]
 atlas = ExtResource("2")
-region = Rect2(352, 0, 176, 128)
+region = Rect2(384, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_3"]
 atlas = ExtResource("2")
-region = Rect2(528, 0, 176, 128)
+region = Rect2(576, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_4"]
 atlas = ExtResource("2")
-region = Rect2(704, 0, 176, 128)
+region = Rect2(768, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_5"]
 atlas = ExtResource("2")
-region = Rect2(880, 0, 176, 128)
+region = Rect2(960, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_6"]
 atlas = ExtResource("2")
-region = Rect2(0, 128, 176, 128)
+region = Rect2(0, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_7"]
 atlas = ExtResource("2")
-region = Rect2(176, 128, 176, 128)
+region = Rect2(192, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_8"]
 atlas = ExtResource("2")
-region = Rect2(352, 128, 176, 128)
+region = Rect2(384, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_9"]
 atlas = ExtResource("2")
-region = Rect2(528, 128, 176, 128)
+region = Rect2(576, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_10"]
 atlas = ExtResource("2")
-region = Rect2(704, 128, 176, 128)
+region = Rect2(768, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_11"]
 atlas = ExtResource("2")
-region = Rect2(880, 128, 176, 128)
+region = Rect2(960, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_12"]
 atlas = ExtResource("2")
-region = Rect2(0, 256, 176, 128)
+region = Rect2(0, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_13"]
 atlas = ExtResource("2")
-region = Rect2(176, 256, 176, 128)
+region = Rect2(192, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_14"]
 atlas = ExtResource("2")
-region = Rect2(352, 256, 176, 128)
+region = Rect2(384, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_15"]
 atlas = ExtResource("2")
-region = Rect2(528, 256, 176, 128)
+region = Rect2(576, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_16"]
 atlas = ExtResource("2")
-region = Rect2(704, 256, 176, 128)
+region = Rect2(768, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_17"]
 atlas = ExtResource("2")
-region = Rect2(880, 256, 176, 128)
+region = Rect2(960, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_18"]
 atlas = ExtResource("2")
-region = Rect2(0, 384, 176, 128)
+region = Rect2(0, 384, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_19"]
 atlas = ExtResource("2")
-region = Rect2(176, 384, 176, 128)
+region = Rect2(192, 384, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_1_20"]
 atlas = ExtResource("2")
-region = Rect2(352, 384, 176, 128)
+region = Rect2(384, 384, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_0"]
 atlas = ExtResource("3")
-region = Rect2(0, 0, 176, 128)
+region = Rect2(0, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_1"]
 atlas = ExtResource("3")
-region = Rect2(176, 0, 176, 128)
+region = Rect2(192, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_2"]
 atlas = ExtResource("3")
-region = Rect2(352, 0, 176, 128)
+region = Rect2(384, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_3"]
 atlas = ExtResource("3")
-region = Rect2(528, 0, 176, 128)
+region = Rect2(576, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_4"]
 atlas = ExtResource("3")
-region = Rect2(704, 0, 176, 128)
+region = Rect2(768, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_5"]
 atlas = ExtResource("3")
-region = Rect2(880, 0, 176, 128)
+region = Rect2(960, 0, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_6"]
 atlas = ExtResource("3")
-region = Rect2(0, 128, 176, 128)
+region = Rect2(0, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_7"]
 atlas = ExtResource("3")
-region = Rect2(176, 128, 176, 128)
+region = Rect2(192, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_8"]
 atlas = ExtResource("3")
-region = Rect2(352, 128, 176, 128)
+region = Rect2(384, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_9"]
 atlas = ExtResource("3")
-region = Rect2(528, 128, 176, 128)
+region = Rect2(576, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_10"]
 atlas = ExtResource("3")
-region = Rect2(704, 128, 176, 128)
+region = Rect2(768, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_11"]
 atlas = ExtResource("3")
-region = Rect2(880, 128, 176, 128)
+region = Rect2(960, 128, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_12"]
 atlas = ExtResource("3")
-region = Rect2(0, 256, 176, 128)
+region = Rect2(0, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="attaque_2_13"]
 atlas = ExtResource("3")
-region = Rect2(176, 256, 176, 128)
+region = Rect2(192, 256, 192, 128)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="glissade_0"]
@@ -776,4 +776,102 @@ animations = [{
 "loop": true,
 "name": &"repos",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("attaque_1_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_12")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_13")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_14")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_15")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_16")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_1_17")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_8")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_10")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_11")
+}, {
+"duration": 1.0,
+"texture": SubResource("attaque_2_12")
+}],
+"loop": false,
+"name": &"combo",
+"speed": 30.0
 }]
